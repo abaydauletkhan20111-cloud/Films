@@ -105,6 +105,21 @@
       background: #1a1a1a;
     }
 
+    .poster-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .poster-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
     .poster-wrap img {
       width: 100%;
       height: 100%;
@@ -114,6 +129,8 @@
     }
 
     .film:hover img { transform: scale(1.025); }
+
+    .film:hover .poster-button img { transform: scale(1.025); }
 
     .rank {
       position: absolute;
@@ -158,6 +175,68 @@
       line-height: 1.65;
     }
 
+    .trailer-dialog {
+      width: min(1000px, calc(100% - 32px));
+      max-width: 1000px;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .trailer-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(5px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font: 20px Georgia, "Times New Roman", serif;
+    }
+
+    .dialog-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .dialog-content {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.7fr) 1.8fr;
+      gap: 20px;
+      padding: 20px;
+      align-items: center;
+    }
+
+    .dialog-poster {
+      display: block;
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      background: #1a1a1a;
+    }
+
+    .trailer-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #000;
+    }
+
     @media (max-width: 900px) {
       main { padding-top: 48px; }
       .intro { grid-template-columns: 1fr; gap: 28px; }
@@ -175,6 +254,9 @@
       .title { font-size: 16px; }
       .plot { font-size: 11px; }
       .rank { width: 34px; height: 34px; }
+      .dialog-content { grid-template-columns: 1fr; padding: 12px; }
+      .dialog-poster { display: none; }
+      .dialog-header { padding: 12px; }
     }
   </style>
 </head>
@@ -194,95 +276,136 @@
 
     <section class="grid" aria-label="Top 10 movies">
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="The Godfather" data-trailer="5DO-nDW43Ik" aria-label="Watch The Godfather trailer">
           <img src="https://image.tmdb.org/t/p/w780/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="The Godfather poster">
           <span class="rank">01</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">The Godfather</h2><span class="year">1972 · ★ 9.2</span></div>
         <p class="plot">The reluctant son of a powerful mafia family is drawn into a violent world of loyalty, crime and family duty.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="The Dark Knight" data-trailer="EXeTwQWrcwY" aria-label="Watch The Dark Knight trailer">
           <img src="https://image.tmdb.org/t/p/w780/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight poster">
           <span class="rank">02</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">The Dark Knight</h2><span class="year">2008 · ★ 9.0</span></div>
         <p class="plot">Batman confronts a criminal mastermind whose campaign of chaos forces Gotham's hero to face an impossible moral choice.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Pulp Fiction" data-trailer="s7EdQ4FqbhY" aria-label="Watch Pulp Fiction trailer">
           <img src="https://image.tmdb.org/t/p/w780/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" alt="Pulp Fiction poster">
           <span class="rank">03</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Pulp Fiction</h2><span class="year">1994 · ★ 8.8</span></div>
         <p class="plot">The lives of hitmen, a gangster, a boxer and a mysterious pair of robbers collide in a stylized crime story.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Schindler's List" data-trailer="mxphAlJID9U" aria-label="Watch Schindler's List trailer">
           <img src="https://image.tmdb.org/t/p/w780/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg" alt="Schindler's List poster">
           <span class="rank">04</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Schindler's List</h2><span class="year">1993 · ★ 9.0</span></div>
         <p class="plot">An unlikely businessman risks everything to protect more than a thousand Jewish lives during the Holocaust.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Forrest Gump" data-trailer="bLvqoHBptjg" aria-label="Watch Forrest Gump trailer">
           <img src="https://image.tmdb.org/t/p/w780/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg" alt="Forrest Gump poster">
           <span class="rank">05</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Forrest Gump</h2><span class="year">1994 · ★ 8.8</span></div>
         <p class="plot">A kind-hearted man from Alabama unwittingly becomes part of major moments in American history while pursuing lost love.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Inception" data-trailer="YoHD9XEInc0" aria-label="Watch Inception trailer">
           <img src="https://image.tmdb.org/t/p/w780/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg" alt="Inception poster">
           <span class="rank">06</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Inception</h2><span class="year">2010 · ★ 8.8</span></div>
         <p class="plot">A skilled thief enters dreams to plant an idea in a target's mind, while confronting his own buried guilt.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="The Lord of the Rings: The Fellowship of the Ring" data-trailer="V75dMMIW2B4" aria-label="Watch The Lord of the Rings trailer">
           <img src="https://image.tmdb.org/t/p/w780/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg" alt="The Lord of the Rings poster">
           <span class="rank">07</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">The Lord of the Rings</h2><span class="year">2001 · ★ 8.9</span></div>
         <p class="plot">A humble hobbit begins a perilous journey to destroy a ring of ultimate power before it enslaves Middle-earth.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Interstellar" data-trailer="zSWdZVtXT7E" aria-label="Watch Interstellar trailer">
           <img src="https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar poster">
           <span class="rank">08</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Interstellar</h2><span class="year">2014 · ★ 8.7</span></div>
         <p class="plot">Astronauts travel through a wormhole in search of a future for humanity while a father races against time to return home.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Goodfellas" data-trailer="2ilzidi_J8Q" aria-label="Watch Goodfellas trailer">
           <img src="https://image.tmdb.org/t/p/w780/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg" alt="Goodfellas poster">
           <span class="rank">09</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Goodfellas</h2><span class="year">1990 · ★ 8.7</span></div>
         <p class="plot">A young man's rise through the mafia brings wealth and excitement, then paranoia and a desperate reckoning.</p>
       </article>
 
       <article class="film">
-        <div class="poster-wrap">
+        <button class="poster-wrap poster-button" type="button" data-title="Spirited Away" data-trailer="ByXuk9QqQkk" aria-label="Watch Spirited Away trailer">
           <img src="https://image.tmdb.org/t/p/w780/q719jXXEzOoYaps6babgKnONONX.jpg" alt="Spirited Away poster">
           <span class="rank">10</span>
-        </div>
+        </button>
         <div class="film-info"><h2 class="title">Spirited Away</h2><span class="year">2001 · ★ 8.6</span></div>
         <p class="plot">A ten-year-old girl enters a realm of spirits and must save her transformed parents and find her courage.</p>
       </article>
     </section>
   </main>
+
+  <dialog class="trailer-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <button class="dialog-close" type="button" aria-label="Close trailer">&times;</button>
+    </div>
+    <div class="dialog-content">
+      <img class="dialog-poster" src="" alt="">
+      <iframe class="trailer-frame" src="about:blank" title="Movie trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </dialog>
+
+  <script>
+    const trailerDialog = document.querySelector(".trailer-dialog");
+    const trailerFrame = document.querySelector(".trailer-frame");
+    const dialogTitle = document.querySelector("#dialog-title");
+    const dialogPoster = document.querySelector(".dialog-poster");
+
+    document.querySelectorAll(".poster-button").forEach((posterButton) => {
+      posterButton.addEventListener("click", () => {
+        const title = posterButton.dataset.title;
+        dialogTitle.textContent = title;
+        dialogPoster.src = posterButton.querySelector("img").src;
+        dialogPoster.alt = `${title} poster`;
+        trailerFrame.src = `https://www.youtube-nocookie.com/embed/${posterButton.dataset.trailer}?autoplay=1&rel=0`;
+        trailerDialog.showModal();
+      });
+    });
+
+    document.querySelector(".dialog-close").addEventListener("click", () => {
+      trailerDialog.close();
+    });
+
+    trailerDialog.addEventListener("click", (event) => {
+      if (event.target === trailerDialog) trailerDialog.close();
+    });
+
+    trailerDialog.addEventListener("close", () => {
+      trailerFrame.src = "about:blank";
+    });
+  </script>
 </body>
 </html>
